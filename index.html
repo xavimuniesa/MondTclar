@@ -1712,7 +1712,7 @@ function initFlip(){
     // doble toc: gira el rellotge; en Zz, un sol toc canvia el color
     if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; enableSound(); doFlip(); return; }
     const zz = document.documentElement.getAttribute('data-theme') === 'zz';
-    tapTimer = setTimeout(() => { tapTimer = null; if (zz) cycleZzTint(); }, 320);
+    tapTimer = setTimeout(() => { tapTimer = null; }, 320);   // (en Zz, el to es canvia lliscant de costat)
   });
   watch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doFlip(); } });
 }
@@ -5267,8 +5267,9 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       st.textContent = `html[data-theme="zz"]{${Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(';')}}`;
       if (document.documentElement.getAttribute('data-theme') === 'zz' && typeof lastWeather !== 'undefined' && lastWeather) renderWeatherView(lastWeather);
     }
-    function cycleZzTint() {
-      zzTint = ZZ_ORDER[(ZZ_ORDER.indexOf(zzTint) + 1) % ZZ_ORDER.length];
+    function cycleZzTint(dir = 1) {
+      const n = ZZ_ORDER.length;
+      zzTint = ZZ_ORDER[(ZZ_ORDER.indexOf(zzTint) + dir + n) % n];
       try { localStorage.setItem(ZZ_KEY, zzTint); } catch (e) {}
       applyZzTint();
       applyZzLum();
@@ -5297,28 +5298,32 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
     (function setupZzIntensity() {
       const el = document.getElementById('watch');
       const isZz = () => document.documentElement.getAttribute('data-theme') === 'zz';
-      let start = null, dragging = false;
-      function begin(y, target) { if (!isZz() || (target && target.closest && target.closest('.bezel-hit'))) return; start = { y, lum: lumFor(zzTint) }; dragging = false; }
-      function move(y, e) {
+      let start = null, axis = null;
+      function begin(x, y, target) { if (!isZz() || (target && target.closest && target.closest('.bezel-hit'))) return; start = { x, y, lum: lumFor(zzTint) }; axis = null; }
+      function move(x, y, e) {
         if (!start) return;
-        const dy = y - start.y;
-        if (!dragging && Math.abs(dy) > 8) dragging = true;
-        if (dragging) {
-          setZzLum(start.lum - dy / 260);   // amunt, més intens; avall, menys
-          if (e && e.cancelable) e.preventDefault();
-        }
+        const dx = x - start.x, dy = y - start.y;
+        if (!axis && Math.max(Math.abs(dx), Math.abs(dy)) > 10) axis = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
+        if (axis === 'v') setZzLum(start.lum - dy / 260);   // amunt, més intens; avall, menys
+        if (axis && e && e.cancelable) e.preventDefault();
+        start.lx = x;
       }
       function end() {
-        if (dragging) { window.__zzDragged = Date.now(); saveZzLum(); }
-        start = null;
-        dragging = false;
+        if (!start) return;
+        if (axis === 'v') saveZzLum();
+        if (axis === 'h') {
+          const dx = (start.lx ?? start.x) - start.x;
+          if (Math.abs(dx) > 40) cycleZzTint(dx < 0 ? 1 : -1);   // cap a l'esquerra, el to següent
+        }
+        if (axis) window.__zzDragged = Date.now();
+        start = null; axis = null;
       }
-      el.addEventListener('touchstart', (e) => begin(e.touches[0].clientY, e.target), { passive: true });
-      el.addEventListener('touchmove', (e) => move(e.touches[0].clientY, e), { passive: false });
+      el.addEventListener('touchstart', (e) => begin(e.touches[0].clientX, e.touches[0].clientY, e.target), { passive: true });
+      el.addEventListener('touchmove', (e) => move(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
       el.addEventListener('touchend', end);
       el.addEventListener('touchcancel', end);
-      el.addEventListener('mousedown', (e) => begin(e.clientY, e.target));
-      window.addEventListener('mousemove', (e) => { if (start) move(e.clientY, e); });
+      el.addEventListener('mousedown', (e) => begin(e.clientX, e.clientY, e.target));
+      window.addEventListener('mousemove', (e) => { if (start) move(e.clientX, e.clientY, e); });
       window.addEventListener('mouseup', () => { if (start) end(); });
       let wheelSave = null;
       el.addEventListener('wheel', (e) => {
@@ -5394,7 +5399,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['watch', 'El rellotge', ["Doble toc a l'esfera: gira en 8 segons, com un cilindre, KOSTOV ↔ Tissot PRS 516.", "La corona exterior de totes dues cares gira: arrossega-la amb el dit (només en sentit antihorari, a clics). Doble toc a la corona: torna a zero.", 'Totes dues marquen l\'hora real; el Tissot mostra el dia i la data a la finestreta.']],
         ['swipe', 'La roda', ['Dit amunt o avall al quadre: finestra següent o anterior (en cercle). Doble toc: torna al calendari.', 'Calendari · Data · Temperatura · El temps · Avui · Properament · Ubicació · Avisos · Aire · Ràdio · Podcasts · Notícies · Alarmes.', 'Dit de costat: canvia de mes o de subpanell (punts de dalt).', 'Avisos només surt quan n\'hi ha (temps extrem o festiu avui o demà).']],
         ['cal', 'El calendari', ['Festius en vermell: toca\'ls per veure\'n el nom.', '«Avui» o doble toc al mes: torna al mes actual.', 'Les festes, només en català (amb les locals del municipi).']],
-        ['moon', 'Temes i mode Zz', ['Botó del tema: A · dia · nit · Zz. A: dia o nit segons el sol, i Zz si es carrega de nit.', 'Zz: fons negre i tot en un o dos tons (el rellotge en un, el lume i les finestres en l\'altre); la pantalla no s\'apaga i la finestreta de la data brilla com el lume.', 'En Zz: un toc al rellotge canvia els tons (verd lume, taronja, vermell, groc, verd, blau i vuit combinacions), doble toc el gira, dit amunt o avall sobre el rellotge n\'ajusta la intensitat.']],
+        ['moon', 'Temes i mode Zz', ['Botó del tema: A · dia · nit · Zz. A: dia o nit segons el sol, i Zz si es carrega de nit.', 'Zz: fons negre i tot en un o dos tons (el rellotge en un, el lume i les finestres en l\'altre); la pantalla no s\'apaga i la finestreta de la data brilla com el lume.', 'En Zz: llisca el dit de costat sobre el rellotge per canviar de to (cap a l\'esquerra, el següent; cap a la dreta, l\'anterior): verd lume, taronja, vermell, groc, verd, blau i vuit combinacions. Doble toc: el gira. Dit amunt o avall sobre el rellotge: intensitat.']],
         ['row', 'La barra', ['INS: instal·la l\'app · roda dentada: sons mecànics (corona, roda i gir) · ?: aquesta ajuda.', 'Idioma: CA · FR · DE · IT · EN.', 'Tema: A (automàtic) · dia · nit · Zz.', 'Altaveu: un toc diu l\'hora; dos tocs apaguen la veu. Diu les hores en punt.', 'Quan sona la ràdio, «Ara sona» surt a sota de la roda: temporitzador (15–90 min), pausa i ✕.', 'Aniversari: doble toc al nom de la població, a la finestra Ubicació.']],
         ['bell', 'Alarmes', ['Tres alarmes: toca l\'hora per canviar-la i tria els dies.', 'Sonen amb l\'app oberta. El botó del mòbil les passa al rellotge del telèfon.']],
         ['radio', 'Ràdio, podcasts i notícies', ['Emissores i notícies de l\'idioma triat.', 'Podcasts de RAC1 (en català).']],
@@ -5404,7 +5409,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['watch', 'La montre', ['Double toucher sur le cadran : il se retourne en 8 secondes, comme un cylindre, KOSTOV ↔ Tissot PRS 516.', 'La lunette des deux faces tourne : faites-la glisser du doigt (sens antihoraire, par crans). Double toucher sur la lunette : retour à zéro.', 'Les deux faces indiquent l\'heure réelle ; la Tissot affiche le jour et la date.']],
         ['swipe', 'La roue', ['Doigt vers le haut ou le bas : fenêtre suivante ou précédente (en boucle). Double toucher : retour au calendrier.', 'Calendrier · Date · Température · Météo · Aujourd\'hui · Lieu · Alertes · Air · Radio · Actualités · Réveils.', 'Doigt sur le côté : mois ou sous-panneau (points en haut).', 'Alertes n\'apparaît que s\'il y en a.']],
         ['cal', 'Le calendrier', ['« Auj. » ou double toucher sur le mois : retour au mois actuel.', 'Les jours fériés ne s\'affichent qu\'en catalan.']],
-        ['moon', 'Thèmes et mode Zz', ['Bouton du thème : A · jour · nuit · Zz. A : selon le soleil, et Zz en charge la nuit.', 'Zz : fond noir, tout en une ou deux teintes (la montre dans l\'une, la lumière et les fenêtres dans l\'autre) ; l\'écran reste allumé.', 'En Zz : un toucher sur la montre change les teintes (six couleurs et huit combinaisons), un double toucher la retourne, glisser sur la montre règle l\'intensité.']],
+        ['moon', 'Thèmes et mode Zz', ['Bouton du thème : A · jour · nuit · Zz. A : selon le soleil, et Zz en charge la nuit.', 'Zz : fond noir, tout en une ou deux teintes (la montre dans l\'une, la lumière et les fenêtres dans l\'autre) ; l\'écran reste allumé.', 'En Zz : glissez le doigt sur le côté de la montre pour changer de teinte (vers la gauche, la suivante ; vers la droite, la précédente) : six couleurs et huit combinaisons. Double toucher : la retourne. Glisser vers le haut ou le bas : intensité.']],
         ['row', 'La barre', ['INS : installer l\'app · roue dentée : sons mécaniques (lunette, roue, retournement) · ? : cette aide.', 'Langue : CA · FR · DE · IT · EN.', 'Thème : A (automatique) · jour · nuit · Zz.', 'Haut-parleur : un toucher dit l\'heure ; deux touchers coupent la voix. Annonce les heures pile.', 'Radio en cours : « En écoute » apparaît sous la roue, avec minuterie (15–90 min), pause et ✕.', 'Anniversaire : double toucher sur le nom de la localité, fenêtre Lieu.']],
         ['bell', 'Réveils', ['Trois réveils : touchez l\'heure et choisissez les jours.', 'Ils sonnent avec l\'app ouverte. Le bouton téléphone les ajoute à l\'horloge du téléphone.']],
         ['radio', 'Radio et actualités', ['Stations et actualités de la langue choisie.']],
@@ -5414,7 +5419,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['watch', 'Die Uhr', ['Doppeltippen auf das Zifferblatt dreht die Uhr in 8 Sekunden wie einen Zylinder: KOSTOV ↔ Tissot PRS 516.', 'Die Lünette beider Seiten dreht sich: mit dem Finger ziehen (gegen den Uhrzeigersinn, rastend). Doppeltippen auf die Lünette: zurück auf null.', 'Beide zeigen die echte Zeit; die Tissot zeigt Wochentag und Datum.']],
         ['swipe', 'Das Rad', ['Finger nach oben oder unten: nächstes oder voriges Fenster (im Kreis). Doppeltippen: zurück zum Kalender.', 'Kalender · Datum · Temperatur · Wetter · Heute · Standort · Warnungen · Luft · Radio · Nachrichten · Wecker.', 'Finger zur Seite: Monat oder Unterseite (Punkte oben).', 'Warnungen erscheinen nur, wenn es welche gibt.']],
         ['cal', 'Der Kalender', ['„Heute“ oder Doppeltippen auf den Monat: zurück zum aktuellen Monat.', 'Feiertage werden nur auf Katalanisch angezeigt.']],
-        ['moon', 'Modi und Zz-Modus', ['Modus-Taste: A · Tag · Nacht · Zz. A: nach der Sonne, Zz beim Laden in der Nacht.', 'Zz: schwarzer Grund, alles in einem oder zwei Farbtönen (die Uhr im einen, Leuchtmasse und Fenster im anderen); der Bildschirm bleibt an.', 'In Zz: Tippen auf die Uhr wechselt die Farbtöne (sechs Farben und acht Kombinationen), Doppeltippen dreht sie, Wischen über die Uhr ändert die Helligkeit.']],
+        ['moon', 'Modi und Zz-Modus', ['Modus-Taste: A · Tag · Nacht · Zz. A: nach der Sonne, Zz beim Laden in der Nacht.', 'Zz: schwarzer Grund, alles in einem oder zwei Farbtönen (die Uhr im einen, Leuchtmasse und Fenster im anderen); der Bildschirm bleibt an.', 'In Zz: seitlich über die Uhr wischen wechselt den Farbton (nach links der nächste, nach rechts der vorige): sechs Farben und acht Kombinationen. Doppeltippen dreht sie. Nach oben oder unten wischen: Helligkeit.']],
         ['row', 'Die Leiste', ['INS: App installieren · Zahnrad: mechanische Geräusche (Lünette, Rad, Drehen) · ?: diese Hilfe.', 'Sprache: CA · FR · DE · IT · EN.', 'Modus: A (automatisch) · Tag · Nacht · Zz.', 'Lautsprecher: Tippen sagt die Uhrzeit; zweimal tippen schaltet die Stimme aus. Volle Stunden werden angesagt.', 'Läuft Radio, erscheint unter dem Rad die Anzeige mit Sleep-Timer (15–90 Min.), Pause und ✕.', 'Geburtstag: Doppeltippen auf den Ortsnamen im Fenster Standort.']],
         ['bell', 'Wecker', ['Drei Wecker: Uhrzeit antippen und Tage wählen.', 'Sie klingeln bei geöffneter App. Die Handy-Taste überträgt sie in die Uhr des Telefons.']],
         ['radio', 'Radio und Nachrichten', ['Sender und Nachrichten der gewählten Sprache.']],
@@ -5424,7 +5429,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['watch', "L'orologio", ['Doppio tocco sul quadrante: si gira in 8 secondi, come un cilindro, KOSTOV ↔ Tissot PRS 516.', 'La ghiera di entrambe le facce ruota: trascinala con il dito (in senso antiorario, a scatti). Doppio tocco sulla ghiera: torna a zero.', "Entrambe segnano l'ora reale; la Tissot mostra giorno e data."]],
         ['swipe', 'La ruota', ['Dito su o giù: finestra successiva o precedente (in cerchio). Doppio tocco: torna al calendario.', 'Calendario · Data · Temperatura · Meteo · Oggi · Posizione · Allerte · Aria · Radio · Notizie · Sveglie.', 'Dito di lato: mese o sottopannello (punti in alto).', 'Allerte compare solo se ce ne sono.']],
         ['cal', 'Il calendario', ['«Oggi» o doppio tocco sul mese: torna al mese corrente.', 'Le feste si vedono solo in catalano.']],
-        ['moon', 'Temi e modalità Zz', ['Tasto del tema: A · giorno · notte · Zz. A: secondo il sole, e Zz in carica di notte.', "Zz: fondo nero e tutto in uno o due toni (l'orologio in uno, la luminescenza e le finestre nell'altro); lo schermo resta acceso.", "In Zz: un tocco sull'orologio cambia i toni (sei colori e otto combinazioni), doppio tocco lo gira, scorrere sull'orologio regola l'intensità."]],
+        ['moon', 'Temi e modalità Zz', ['Tasto del tema: A · giorno · notte · Zz. A: secondo il sole, e Zz in carica di notte.', "Zz: fondo nero e tutto in uno o due toni (l'orologio in uno, la luminescenza e le finestre nell'altro); lo schermo resta acceso.", "In Zz: scorri il dito di lato sull'orologio per cambiare tono (a sinistra il successivo, a destra il precedente): sei colori e otto combinazioni. Doppio tocco: lo gira. Su o giù sull'orologio: intensità."]],
         ['row', 'La barra', ["INS: installa l'app · ruota dentata: suoni meccanici (ghiera, ruota, giro) · ?: questo aiuto.", 'Lingua: CA · FR · DE · IT · EN.', 'Tema: A (automatico) · giorno · notte · Zz.', "Altoparlante: un tocco dice l'ora; due tocchi spengono la voce. Annuncia le ore in punto.", 'Radio in ascolto: sotto la ruota compare il riquadro con timer (15–90 min), pausa e ✕.', 'Compleanno: doppio tocco sul nome della località, finestra Posizione.']],
         ['bell', 'Sveglie', ["Tre sveglie: tocca l'ora e scegli i giorni.", "Suonano con l'app aperta. Il tasto del telefono le passa all'orologio del telefono."]],
         ['radio', 'Radio e notizie', ['Emittenti e notizie della lingua scelta.']],
@@ -5434,7 +5439,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['watch', 'The watch', ['Double-tap the dial: it turns over in 8 seconds, like a cylinder, KOSTOV ↔ Tissot PRS 516.', 'The outer bezel of both faces turns: drag it with your finger (anticlockwise, in clicks). Double-tap the bezel: back to zero.', 'Both show the real time; the Tissot shows the day and date.']],
         ['swipe', 'The wheel', ['Finger up or down: next or previous panel (in a loop). Double-tap: back to the calendar.', 'Calendar · Date · Temperature · Weather · Today · Location · Alerts · Air · Radio · News · Alarms.', 'Finger sideways: month or sub-panel (dots at the top).', 'Alerts only appears when there are any.']],
         ['cal', 'The calendar', ['“Today” or double-tap the month: back to the current month.', 'Holidays are shown in Catalan only.']],
-        ['moon', 'Themes and Zz mode', ['Theme button: A · day · night · Zz. A follows the sun, and Zz while charging at night.', 'Zz: black background, everything in one or two tones (the watch in one, the lume and panels in the other); the screen stays on.', 'In Zz: tap the watch to change tones (six colours and eight combinations), double-tap flips it, swipe on the watch sets the brightness.']],
+        ['moon', 'Themes and Zz mode', ['Theme button: A · day · night · Zz. A follows the sun, and Zz while charging at night.', 'Zz: black background, everything in one or two tones (the watch in one, the lume and panels in the other); the screen stays on.', 'In Zz: swipe sideways across the watch to change tone (left for the next, right for the previous): six colours and eight combinations. Double-tap flips it. Swipe up or down on the watch: brightness.']],
         ['row', 'The bar', ['INS: install the app · cog: mechanical sounds (bezel, wheel, flip) · ?: this help.', 'Language: CA · FR · DE · IT · EN.', 'Theme: A (automatic) · day · night · Zz.', 'Speaker: tap says the time; double-tap mutes the voice. It announces the hours.', 'While radio plays, a strip under the wheel has the sleep timer (15–90 min), pause and ✕.', 'Birthday: double-tap the town name in the Location panel.']],
         ['bell', 'Alarms', ['Three alarms: tap the time and pick the days.', 'They ring while the app is open. The phone button adds them to the phone\'s clock.']],
         ['radio', 'Radio and news', ['Stations and news in the chosen language.']],
