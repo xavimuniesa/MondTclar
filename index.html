@@ -677,6 +677,11 @@ html[data-theme="zz"] #bezelLayer{filter:url(#zz-a)}
 /* Tissot: números de l'anella en to ple i amb halo */
 html[data-theme="zz"] #bBezel .tb-n{fill:var(--zh-lume); filter:url(#fZzText)!important}
 
+/* Temperatura: decimal petit i sensació entre parèntesis a la dreta */
+.gran-temp{display:flex; align-items:baseline; justify-content:center; gap:.08em; white-space:nowrap}
+.gran-temp .gt-d{font-size:.55em}
+.gran-temp .gt-s{font-size:.26em; font-weight:500; color:var(--ink2); text-shadow:none; letter-spacing:.02em}
+
 html,body{overscroll-behavior:none}
 </style>
 </head>
@@ -2921,7 +2926,15 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       const isDay = c.is_day != null ? c.is_day === 1 : autoTheme() === 'day';
       document.getElementById('wx-icon').innerHTML = wxIcon(code, isDay, document.documentElement.getAttribute('data-theme') === 'day');
       document.getElementById('wx-temp').textContent = `${Math.round(c.temperature_2m)}°`;
-      document.getElementById('gran-temp').textContent = `${Math.round(c.temperature_2m)}°`;
+      {
+        const sep = currentLang === 'en' ? '.' : ',';
+        const f1 = v => { let s = (Math.round(v * 10) / 10).toFixed(1); if (s === '-0.0') s = '0.0'; return s.replace('.', sep); };
+        const [ent, dec] = f1(c.temperature_2m).split(sep);
+        const gt = document.getElementById('gran-temp');
+        gt.innerHTML = `<span class="gt-v">${ent}<span class="gt-d">${sep}${dec}°</span></span>` +
+          (c.apparent_temperature != null ? `<span class="gt-s">(${f1(c.apparent_temperature)}°)</span>` : '');
+        gt.setAttribute('aria-label', `${f1(c.temperature_2m)}° (${t('feels')} ${f1(c.apparent_temperature)}°)`);
+      }
       if (typeof fitBigTexts === 'function') requestAnimationFrame(fitBigTexts);
       const descEl = document.getElementById('wx-desc');
       descEl.removeAttribute('data-i18n');
