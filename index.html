@@ -118,12 +118,7 @@ html[data-theme="day"] #baseLayer, html[data-theme="day"] #bBase, html[data-them
 .icon-btn{width:38px; height:38px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--btn-bg); border:1px solid var(--btn-bd); color:var(--btn-ink); transition:background .25s,color .25s}
 .icon-btn svg{width:19px; height:19px}
 .icon-btn[aria-pressed="true"]{background:var(--btn-on); color:var(--btn-on-ink)}
-.icon-btn.spinning svg{animation:spin 8s cubic-bezier(.45,.05,.55,.95)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.seg{display:inline-flex; gap:2px; padding:3px; margin-left:auto; border-radius:999px; background:var(--btn-bg); border:1px solid var(--btn-bd)}
-.seg button{display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--btn-ink); transition:background .25s,color .25s}
-.seg button svg{width:15px; height:15px}
-.seg button[aria-pressed="true"]{background:var(--btn-on); color:var(--btn-on-ink)}
 .ios-hint{position:absolute; z-index:20; left:0; right:0; top:52px; font-size:13px; line-height:1.45; color:var(--ink); padding:11px 14px; border-radius:14px;
   background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); box-shadow:0 16px 34px rgba(0,0,0,.4)}
 .ios-hint svg{width:15px; height:15px; vertical-align:-2px; color:var(--accent)}
@@ -140,10 +135,6 @@ html[data-theme="day"] #baseLayer, html[data-theme="day"] #bBase, html[data-them
 .wface:not(.on){pointer-events:none}
 .wface[hidden]{display:none}
 .wface .shade{position:absolute; inset:0; z-index:9; pointer-events:none; background:#000; opacity:0; border-radius:inherit}
-.wdots{position:absolute; z-index:6; left:50%; bottom:1.6cqh; transform:translateX(-50%); display:flex; gap:6px; pointer-events:none}
-.wdots i{width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .3s, transform .3s}
-.wdots i.on{background:var(--lume-lo); transform:scale(1.3)}
-.wdots i.al1{background:#f2c200} .wdots i.al2{background:#ff7a00} .wdots i.al3{background:#e3201b; animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 4px rgba(227,32,27,.25)}}
 
 /* capçalera de cada cara de dades */
@@ -151,37 +142,9 @@ html[data-theme="day"] #baseLayer, html[data-theme="day"] #bBase, html[data-them
 .ftitle{font-family:"Barlow Condensed"; font-weight:700; font-size:clamp(15px,6cqh,30px); letter-spacing:.08em; text-transform:uppercase}
 .fsub{font-size:clamp(11px,3.4cqh,16px); color:var(--ink2); letter-spacing:.05em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .fbody{flex:1; min-height:0; display:flex; flex-direction:column; gap:3cqh}
-.hero{display:flex; align-items:center; gap:4cqw; flex:1; min-height:0}
-.hero-ico{height:min(30cqh,34cqw); aspect-ratio:1; flex:none}
-.hero-ico svg{width:100%; height:100%}
-.hero-t{font-family:"Barlow Condensed"; font-weight:600; font-size:clamp(28px,20cqh,110px); line-height:.9; color:var(--accent); text-shadow:var(--accent-glow)}
-.hero-big{font-family:"Barlow Condensed"; font-weight:700; font-size:clamp(22px,12cqh,72px); line-height:1; letter-spacing:.02em}
-.hero-d{font-size:clamp(13px,4.6cqh,24px); color:var(--ink2); margin-top:1cqh}
-.kv4{display:grid; grid-template-columns:1fr 1fr; gap:2.4cqh 3cqw; flex:none}
-.kv{display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:2.4cqw; align-items:center;
-  padding:1.8cqh 2.4cqw; border-radius:12px; background:var(--cell-bg); border:1px solid var(--cell-bd)}
-.kv svg{grid-row:1 / span 2; width:clamp(18px,7cqh,36px); height:clamp(18px,7cqh,36px); color:var(--ink2)}
-.kv b{font-family:"Barlow Condensed"; font-weight:600; font-size:clamp(17px,7.4cqh,40px); line-height:1}
-.kv span{font-size:clamp(9px,2.7cqh,13px); font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2)}
 
-/* previsió: files grans, només si està previst */
-.frow{display:flex; align-items:center; gap:4cqw; padding:2.4cqh 3cqw; border-radius:14px; flex:1; max-height:26cqh;
+/* previsió: files grans{display:flex; align-items:center; gap:4cqw; padding:2.4cqh 3cqw; border-radius:14px; flex:1; max-height:26cqh;
   background:var(--alert-bg); border:1px solid var(--alert-bd)}
-.frow svg{height:min(11cqh,16cqw); width:auto; flex:none}
-.frow b{font-family:"Barlow Condensed"; font-weight:700; font-size:clamp(20px,10cqh,58px); line-height:1; color:var(--alert-ink)}
-.frow .fr-t{display:flex; flex-direction:column; gap:.6cqh}
-.frow .fr-l{font-size:clamp(11px,3.6cqh,18px); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--alert-lbl)}
-.frow .fr-s{font-size:clamp(11px,3.4cqh,16px); color:var(--alert-lbl); opacity:.85}
-.calm{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2cqh; text-align:center; color:var(--ink2);
-  font-size:clamp(13px,4.4cqh,22px); padding:0 6cqw}
-.calm svg{width:min(22cqh,30cqw); height:auto; color:var(--accent)}
-
-/* avisos: colors d'emergència */
-.wface.alerts.active{background:linear-gradient(180deg,#2a0d0b,#160605); border-color:#7a1712}
-html[data-theme="day"] .wface.alerts.active{background:linear-gradient(180deg,#fff4ec,#ffe6d6); border-color:#f0a07a}
-.wface.alerts.active .ftitle{color:#ff5a3c}
-html[data-theme="day"] .wface.alerts.active .ftitle{color:#c4200f}
-.alist{display:flex; flex-direction:column; gap:2cqh; flex:1; min-height:0; overflow:hidden}
 .al{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:3cqw; padding:2cqh 3cqw; border-radius:12px;
   color:#170800; position:relative; overflow:hidden}
 .al::before{content:""; position:absolute; left:0; top:0; bottom:0; width:1.6cqw; min-width:6px;
@@ -191,14 +154,7 @@ html[data-theme="day"] .wface.alerts.active .ftitle{color:#c4200f}
 .al small{display:block; font-size:clamp(11px,3.3cqh,16px); margin-top:.5cqh; opacity:.9}
 .al em{font-style:normal; font-family:"Barlow Condensed"; font-weight:700; font-size:clamp(11px,3.4cqh,17px); letter-spacing:.1em; text-transform:uppercase;
   padding:.6cqh 2cqw; border-radius:999px; background:rgba(0,0,0,.18)}
-.al.l1{background:linear-gradient(180deg,#ffd84a,#f2c200)}
-.al.l2{background:linear-gradient(180deg,#ffa040,#ff7a00)}
-.al.l3{background:linear-gradient(180deg,#ff4a3c,#d4140c); color:#fff; animation:alarm 1.6s ease-in-out infinite}
-.al.l3::before{background:repeating-linear-gradient(45deg,#fff 0 6px,transparent 6px 12px); opacity:.7}
-.al.l3 em{background:rgba(255,255,255,.22)}
 @keyframes alarm{50%{box-shadow:0 0 0 3px rgba(255,74,60,.35), 0 0 22px rgba(255,74,60,.5)}}
-.al-src{flex:none; font-size:clamp(9px,2.5cqh,12px); color:var(--ink3); margin-top:1cqh}
-.wface.alerts.active .al-src{color:#c98b80}
 
 /* ---------------- calendari (cara 1 de la roda) ---------------- */
 .cal-head{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:1.4cqh; height:max(34px,9cqh); flex:none}
@@ -211,7 +167,6 @@ html[data-theme="day"] .wface.alerts.active .ftitle{color:#c4200f}
 .today-btn{height:30px; padding:0 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
   background:var(--lume); color:#14160b; box-shadow:0 0 10px var(--glow); transition:opacity .2s, transform .2s}
 .today-btn[hidden]{display:inline-block; visibility:hidden; opacity:0; transform:scale(.9)}
-.grid{flex:1; min-height:0; display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:auto repeat(6, minmax(0,1fr)); gap:.9cqh 4px}
 .dow{font-size:clamp(9px,3cqh,14px); font-weight:600; letter-spacing:.1em; text-align:center; color:var(--ink2); padding:2px 0 4px; text-transform:uppercase}
 .dow.we{color:var(--ink3)}
 .day{
@@ -222,34 +177,10 @@ html[data-theme="day"] .wface.alerts.active .ftitle{color:#c4200f}
 .day.out{background:none; border-color:transparent; color:var(--out-ink); font-weight:500}
 .day.sat{background:var(--sat-bg); color:var(--sat-ink); border-color:var(--sat-bd)}
 .day.sun{background:var(--sun-bg); color:var(--sun-ink); border-color:var(--sun-bd)}
-.day.hol{color:var(--hol-ink); background:var(--hol-bg); border:1.5px solid var(--red); box-shadow:0 0 9px rgba(227,32,27,.3)}
-.day.hol.sun{background:radial-gradient(circle at 50% 40%, rgba(227,32,27,.30), rgba(80,10,8,.5))}
-html[data-theme="day"] .day.hol.sun{background:radial-gradient(circle at 50% 40%, rgba(227,32,27,.18), rgba(227,32,27,.30)); color:#a50f0a}
 .day.today{
   background:radial-gradient(circle at 38% 34%, var(--lume-hi), var(--lume) 55%, var(--lume-lo));
   color:var(--today-ink); border:2px solid var(--today-bd); box-shadow:var(--today-glow);
 }
-.day.today.hol{border:3px solid var(--red); color:#b3140f}
-.day.hol{cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none}
-.day.hol:focus-visible{outline:2px solid var(--lume); outline-offset:2px}
-.day.hol.open{transform:scale(1.08); transition:transform .15s}
-
-/* finestreta del festiu */
-.pop{
-  position:absolute; z-index:5; left:0; top:0; max-width:min(250px, calc(100% - 16px));
-  padding:9px 12px 10px; border-radius:12px;
-  background:var(--pop-bg); border:1px solid var(--pop-bd); border-left:3px solid var(--red);
-  box-shadow:0 14px 30px rgba(0,0,0,.35), 0 0 14px rgba(227,32,27,.15);
-  opacity:0; transform:translateY(4px) scale(.97); pointer-events:none;
-  transition:opacity .16s ease, transform .16s ease;
-}
-.pop.show{opacity:1; transform:none}
-.pop-name{font-family:"Barlow Condensed"; font-weight:700; font-size:18px; line-height:1.1; color:var(--hol-ink); letter-spacing:.02em}
-.pop-date{font-size:12px; color:var(--ink); margin-top:3px}
-.pop-type{font-size:10.5px; color:var(--ink2); letter-spacing:.1em; text-transform:uppercase; margin-top:4px}
-.pop::after{content:""; position:absolute; left:var(--ax,50%); width:10px; height:10px; transform:translateX(-50%) rotate(45deg); background:var(--pop-tip); border:1px solid var(--pop-bd)}
-.pop.up::after{bottom:-6px; border-top:none; border-left:none}
-.pop.down::after{top:-6px; border-bottom:none; border-right:none}
 
 /* ---------------- adaptació ---------------- */
 /* mòbil i tauleta en vertical: l'esfera a dalt; barra i roda a sota, amb la mateixa amplada */
@@ -268,7 +199,6 @@ html[data-theme="day"] .day.hol.sun{background:radial-gradient(circle at 50% 40%
   .side{width:min(calc(100vw - 24px), 640px); height:auto; flex:1; min-height:var(--wmin)}
 }
 @media (orientation:portrait) and (max-width:380px){
-  .seg button{padding:0 8px}
   .icon-btn{width:34px; height:34px}
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
@@ -279,7 +209,6 @@ html[data-theme="day"] .day.hol.sun{background:radial-gradient(circle at 50% 40%
 @font-face{font-family:'TissotBricolage'; font-weight:600; font-style:normal; src:url(data:font/woff2;base64,d09GMgABAAAAAAP8ABAAAAAACCwAAAOgAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgSQcKgZgP1NUQVRWAEQRCAqCSII0ATYCJAMUCwwABCAFhigHIAwHG/YGIxE2g1GaSfFXCTYYU3u4XwCTSQjG2BYtDR/rNlCEX08uRy5CoQsn5zwnMx76/Pv/dtXpez+JMZFJyiDHsyZ6HQANOyu/rzz5h99fgm0NPlrv8+7e54RQl9gqlNL6+mMx9d3/XE5vLLwDG1P4wM5sjdbHBkdrept6HoWQJrTG84CPLBA5CsTTTUUG6bPDZwQnEkpOM0mgOyCFUIRAV+PNles3brmjnkfud+LReipQq0AccdDxR+uMQCi66Cx0FhKdpcUK1tpW0QJB/RcAqB1d6/+of9en2JRYdUgNc1AopuaJJtODS3J/yd65qxZ5ee6KLT6ZGHubG0vJbu1WKSkLAgDW7Ljl9l7fzI7NnR0pl8a1CMhueSNG6yGEzhr012C6PObYE04PnHLgiYdGilMOOfTECKmtr5ECopueCCGjnwMRkuiUu4JEnYs4rJiNzjpLbGYbO9Z6kB1usT5frQgAIWrVC7RAV7RxMG4GCiCkkKVfn4WldGt1K/tlcfnnqY/zvvii2xWfsc79FHaWQZxXQdfLScO5n73xWbM8dpfXN+r2A3lt99XPF7477Rqz4/2Tr747Yd5/uP7KZwuekTk3fpbDo5etbzz3Rgd13/QYba6mvC7y+ccrttgtCjW5mvpuhx1UN/kapYkAZ8amQNNZ5SzncNpyNiWRdW03ftaysK77moN2YhZpZvmY0Zu2HmE2hrZ39g4fNg786rrnkLRaE7F63DXGUMjzumDzgDkWBigoVr79tyf433rr7/6dhySVmpjN5a1f6he+uvGcG9dOJjeOAEGs3eF32/bptfy/c9P8iW96bHEX/Pjdvtdg7dtsrkJHW4JgMdH4DtNxy5aQ79LKa20dw22dHyzIS8zKuQYItBygbRdtAQAagR7ubETpgrcRJezsbSX1jKFK4+CYvF6aSsvOcbXctm38OhIMzvmhhO65pZK65q5KJ71zf6WbznnN8dBvdKzTw5A6Z3AU4wQmg8kkqGBAEGLwMZwO0QKNVyBHGizNB15AidxY940HeQ6DDCtQYBxHsS69HsU5jB/pxnCmH3JgigOGY/DhuX7ksxmlY8Npo+y46FmDGYYemBSTZTDDASXUUF6cFsaoMxiM7mAlU3LfnwUfs2CsRWufMiwO54L430IRDsIp2zbonDqzWTcBJw41ajA5gdGJdF1z+b6jRYc5gfXkBaiDLVmExyfcdEXNaDm53DZSNBtOl6G+MmX/81EverxcBQAA) format('woff2')}
 
 .help-btn{font-family:"Barlow Condensed"; font-weight:700; font-size:19px}
-.seg .zz-b{font-family:"Barlow Condensed"; font-size:14px; letter-spacing:.04em}
 
 /* ---------- la roda: punts de les finestres (es poden tocar) ---------- */
 .view-dots{position:absolute; z-index:150; left:50%; bottom:1.2cqh; transform:translateX(-50%); display:flex; gap:2px; pointer-events:auto}
@@ -1000,7 +929,6 @@ html,body{overscroll-behavior:none}
 /* =========================================================
    Utilitats
    ========================================================= */
-const NS = 'http://www.w3.org/2000/svg';
 const rad = d => d * Math.PI / 180;
 const P = (r, deg) => [ +(r * Math.sin(rad(deg))).toFixed(2), +(-r * Math.cos(rad(deg))).toFixed(2) ];
 const LUME = '#dfe8b2';
@@ -1153,7 +1081,6 @@ function buildBase(){
   s += `<circle r="265.5" fill="none" stroke="#000" stroke-width="2"/>`;
 
   /* --- índexs aplicats (tubs buits amb bisell) --- */
-  const bevelIdx = (inner) => `<g fill="#0a0b0c" stroke="url(#gBevel)" stroke-width="3.2">${inner}</g><g fill="none" stroke="#2b2d31" stroke-width="1.4">`;
   let idxOuter='', idxInner='';
   for (let h=1;h<=11;h++){
     if (h===6) continue;
@@ -1388,7 +1315,6 @@ function buildHands(){
    (redibuixada en SVG a partir de l'esfera CSS del projecte PRS 516:
     1cqw del rellotge = 8,92 unitats; radi del rellotge = 446)
    ========================================================= */
-const TQ = 8.92;                 // 1cqw en unitats
 const T_DIAL = 371.25;           // radi de l'esfera (50cqw − 8,38cqw)
 const T_IDX = [];                // franges de lume dels índexs (capa nocturna)
 const T_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -1747,6 +1673,8 @@ function tick(){
     }
     lastBack = back;
     checkDateChange(now);
+    // feines d'un cop per segon (alarmes, hora en punt): aprofiten aquest mateix despertar
+    if (newSec && window.__perSecond) for (const f of window.__perSecond) { try { f(now); } catch (e) {} }
   }
   setTimeout(tick, BEAT - (Date.now() % BEAT) + 3);   // fins al batec següent
 }
@@ -1918,16 +1846,6 @@ function flipSound(dur){
 
 const isSnowCode = c => (c>=71&&c<=77) || c===85 || c===86;
 const isFogCode  = c => c===45 || c===48;
-const ICO = {
-  temp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 4.2a2 2 0 0 1 4 0v9.6a4.2 4.2 0 1 1-4 0z"/><circle cx="12" cy="17.4" r="2.2" style="fill:var(--red)" stroke="none"/><path d="M12 9v6.5" style="stroke:var(--red)"/></svg>`,
-  feels:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 4.2a2 2 0 0 1 4 0v9.6a4.2 4.2 0 1 1-4 0z"/><circle cx="8" cy="17.4" r="2" style="fill:var(--red)" stroke="none"/><path d="M14 8c1.5-1.4 3-1.4 4.5 0S21.5 9.4 23 8M14 12.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0"/></svg>`,
-  hum:  `<svg viewBox="0 0 24 24"><path d="M12 2.8s6.4 7.1 6.4 11.6a6.4 6.4 0 0 1-12.8 0C5.6 9.9 12 2.8 12 2.8z" style="fill:var(--ico-a)"/><path d="M9 15a3 3 0 0 0 3 3" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/></svg>`,
-  rain: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11.5a9.5 9.5 0 0 1 19 0z" style="fill:var(--ico-a); stroke:var(--ico-a)"/><path d="M12 11.5v7.3a2.2 2.2 0 0 1-4.4 0"/></svg>`,
-  fog:  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h18M5 12h14M3 16h18M7 20h10"/></svg>`,
-  snow: `<svg viewBox="0 0 24 24" fill="none" style="stroke:var(--ico-a)" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.6 12 6l2.5-2.4M9.5 20.4 12 18l2.5 2.4"/></svg>`,
-  place:`<svg viewBox="0 0 24 24"><path d="M12 22s7.5-7.6 7.5-12.7a7.5 7.5 0 0 0-15 0C4.5 14.4 12 22 12 22z" fill="none" style="stroke:var(--ico-a)" stroke-width="1.8"/><circle cx="12" cy="9.4" r="2.7" style="fill:var(--ico-a)"/></svg>`,
-  alt:  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M1.5 20.5 9 7l4.5 7.5 3-4.5 6 10.5z"/><path d="m7.3 10 1.7 1.6 1.6-1.4" stroke-linecap="round"/></svg>`
-};
 function wxIcon(code, day, light){
   let L = light ? '#9fb043' : '#dfe8b2', LH = light ? '#e3eca8' : '#f5f8e2', LL = light ? '#7f8e2c' : '#a9b67a';
   let G1 = light ? '#aeb1b5' : '#9da0a4', G2 = light ? '#7f8388' : '#6a6d71', G3 = light ? '#55585d' : '#3f4246', R='#e3201b';
@@ -2298,7 +2216,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       zzNames: { lume: 'verd lume', orange: 'taronja', red: 'vermell', yellow: 'groc', green: 'verd', blue: 'blau', amber: 'ambre', teal: 'turquesa', cyan: 'cian', violet: 'violeta', ice: 'blanc gel' },
       flipBtn: "Girar el rellotge (KOSTOV ↔ Tissot)", soundBtn: 'Sons mecànics: carraca del bisell i de la roda, grinyol del gir',
       prevMonth: 'Mes anterior', nextMonth: 'Mes següent',
-      watchFront: 'Rellotge KOSTOV. Toca per girar-lo.', watchBack: 'Rellotge Tissot PRS 516. Toca per girar-lo.',
+      watchFront: 'Rellotge VOSTOK. Doble toc per girar-lo.', watchBack: 'Rellotge Tissot PRS 516. Doble toc per girar-lo.',
       insIos: s => `Per instal·lar-la a l'iPhone: a Safari toca ${s} <b>Comparteix</b> i després <b>Afegeix a la pantalla d'inici</b>.`,
       insMenu: "Per instal·lar-la: obre el menú del navegador i tria <b>Instal·la l'aplicació</b> (Chrome, Edge) o <b>Afegeix a la pantalla d'inici</b>.",
       insFile: "L'app es pot instal·lar quan s'obre des de la seva adreça web (GitHub Pages), no des d'un fitxer.",
@@ -2309,7 +2227,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       zzNames: { lume: 'vert luminescent', orange: 'orange', red: 'rouge', yellow: 'jaune', green: 'vert', blue: 'bleu', amber: 'ambre', teal: 'turquoise', cyan: 'cyan', violet: 'violet', ice: 'blanc glacé' },
       flipBtn: 'Retourner la montre (KOSTOV ↔ Tissot)', soundBtn: 'Sons mécaniques : cliquet de la lunette et de la roue, grincement du retournement',
       prevMonth: 'Mois précédent', nextMonth: 'Mois suivant',
-      watchFront: 'Montre KOSTOV. Touchez pour la retourner.', watchBack: 'Montre Tissot PRS 516. Touchez pour la retourner.',
+      watchFront: 'Montre VOSTOK. Double toucher pour la retourner.', watchBack: 'Montre Tissot PRS 516. Double toucher pour la retourner.',
       insIos: s => `Pour l'installer sur l'iPhone : dans Safari, touchez ${s} <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.`,
       insMenu: "Pour l'installer : ouvrez le menu du navigateur et choisissez <b>Installer l'application</b> (Chrome, Edge) ou <b>Ajouter à l'écran d'accueil</b>.",
       insFile: "L'app s'installe quand elle est ouverte depuis son adresse web (GitHub Pages), pas depuis un fichier.",
@@ -2320,7 +2238,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       zzNames: { lume: 'Leuchtgrün', orange: 'Orange', red: 'Rot', yellow: 'Gelb', green: 'Grün', blue: 'Blau', amber: 'Bernstein', teal: 'Türkis', cyan: 'Cyan', violet: 'Violett', ice: 'Eisweiß' },
       flipBtn: 'Uhr umdrehen (KOSTOV ↔ Tissot)', soundBtn: 'Mechanische Geräusche: Ratsche von Lünette und Rad, Knarren beim Drehen',
       prevMonth: 'Voriger Monat', nextMonth: 'Nächster Monat',
-      watchFront: 'KOSTOV-Uhr. Tippen zum Umdrehen.', watchBack: 'Tissot PRS 516. Tippen zum Umdrehen.',
+      watchFront: 'VOSTOK-Uhr. Doppeltippen zum Umdrehen.', watchBack: 'Tissot PRS 516. Doppeltippen zum Umdrehen.',
       insIos: s => `Installieren auf dem iPhone: in Safari ${s} <b>Teilen</b> und dann <b>Zum Home-Bildschirm</b> tippen.`,
       insMenu: 'Installieren: Browsermenü öffnen und <b>App installieren</b> (Chrome, Edge) oder <b>Zum Startbildschirm</b> wählen.',
       insFile: 'Die App lässt sich installieren, wenn sie über ihre Webadresse (GitHub Pages) geöffnet wird, nicht als Datei.',
@@ -2331,7 +2249,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       zzNames: { lume: 'verde luminescente', orange: 'arancione', red: 'rosso', yellow: 'giallo', green: 'verde', blue: 'blu', amber: 'ambra', teal: 'turchese', cyan: 'ciano', violet: 'viola', ice: 'bianco ghiaccio' },
       flipBtn: "Girare l'orologio (KOSTOV ↔ Tissot)", soundBtn: 'Suoni meccanici: cricchetto della ghiera e della ruota, cigolio del giro',
       prevMonth: 'Mese precedente', nextMonth: 'Mese successivo',
-      watchFront: 'Orologio KOSTOV. Tocca per girarlo.', watchBack: 'Orologio Tissot PRS 516. Tocca per girarlo.',
+      watchFront: 'Orologio VOSTOK. Doppio tocco per girarlo.', watchBack: 'Orologio Tissot PRS 516. Doppio tocco per girarlo.',
       insIos: s => `Per installarla sull'iPhone: in Safari tocca ${s} <b>Condividi</b> e poi <b>Aggiungi alla schermata Home</b>.`,
       insMenu: "Per installarla: apri il menu del browser e scegli <b>Installa app</b> (Chrome, Edge) o <b>Aggiungi alla schermata Home</b>.",
       insFile: "L'app si può installare quando si apre dal suo indirizzo web (GitHub Pages), non da un file.",
@@ -2342,7 +2260,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       zzNames: { lume: 'lume green', orange: 'orange', red: 'red', yellow: 'yellow', green: 'green', blue: 'blue', amber: 'amber', teal: 'teal', cyan: 'cyan', violet: 'violet', ice: 'ice white' },
       flipBtn: 'Flip the watch (KOSTOV ↔ Tissot)', soundBtn: 'Mechanical sounds: bezel and wheel ratchet, flip creak',
       prevMonth: 'Previous month', nextMonth: 'Next month',
-      watchFront: 'KOSTOV watch. Tap to flip it.', watchBack: 'Tissot PRS 516 watch. Tap to flip it.',
+      watchFront: 'VOSTOK watch. Double-tap to flip it.', watchBack: 'Tissot PRS 516 watch. Double-tap to flip it.',
       insIos: s => `To install it on iPhone: in Safari tap ${s} <b>Share</b> and then <b>Add to Home Screen</b>.`,
       insMenu: 'To install it: open the browser menu and choose <b>Install app</b> (Chrome, Edge) or <b>Add to Home screen</b>.',
       insFile: 'The app can be installed when opened from its web address (GitHub Pages), not from a file.',
@@ -2992,7 +2910,6 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       return f._ll ? f._ll.current() : (f.querySelector('.fbody') || f);
     }
 
-    function updateFullTitle() {}
 
     function refreshFullDots() {
       const list = fullsList();
@@ -3518,7 +3435,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         navigator.mediaSession.metadata = new MediaMetadata({
           title: item.titol + (item.sub ? ' · ' + item.sub : ''),
           artist: item.tipus === 'radio' ? t('live') : 'RAC1',
-          artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }]
+          artwork: [{ src: new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }]
         });
       }
       updatePlayState();
@@ -4146,21 +4063,6 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = 'normal';
     }
 
-    // Repartiment de l'espai: el calendari (amb les finestres) té una amplada
-    // fixa segons la pantalla, i l'esfera es fa tan gran com hi càpiga sense
-    // solapar-se. Només si l'esfera hagués de quedar massa petita, s'encongeix
-    // una mica el calendari.
-    const WATCH_MAX = 560;
-    const WATCH_MIN = 200;
-
-    function setWatchSize(px) {
-      const watch = document.querySelector('.watch-container');
-      if (!watch) return;
-      const size = `${Math.round(px)}px`;
-      watch.style.width = size;
-      watch.style.height = size;
-    }
-
     function fitCalendar() {
       fitLocation();
       if (typeof layoutWheel === 'function') layoutWheel();
@@ -4213,18 +4115,6 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
     const THEME_COLORS = { day: '#e4e5e0', night: '#030304', zz: '#000000' };
     let lastAppliedTheme = '';
 
-    // Icones de línia fina, en la línia gràfica del rellotge
-    const SUN_ICON = '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">' +
-      '<circle cx="12" cy="12" r="4.2"/>' +
-      '<path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55"/>' +
-      '</svg>';
-    const MOON_ICON = '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">' +
-      '<path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/>' +
-      '</svg>';
-    const ZZ_ICON = '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">' +
-      '<path d="M3.5 9.5h8l-8 10h8M14 4h6.5L14 12h6.5"/>' +
-      '</svg>';
-    const THEME_ICONS = { day: SUN_ICON, night: MOON_ICON, zz: ZZ_ICON };
 
     let sunTimes = null;   // { sunrise: Date, sunset: Date }
     let isCharging = false;
@@ -4282,15 +4172,6 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       if (avNum && typeof renderTodayDate === 'function' && avNum.textContent !== '–') renderTodayDate(new Date());
     }
 
-    function cycleTheme() {
-      const stored = getStoredTheme();
-      const auto = autoTheme();
-      const current = stored || auto;
-      const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
-      if (stored && next === auto) setStoredTheme(null); // ha fet la volta: torna a automàtic
-      else setStoredTheme(next);
-      applyTheme();
-    }
 
     document.getElementById('themeSeg').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-mode]');
@@ -4692,13 +4573,13 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
 
     // Vigila el canvi d'hora (també si la pestanya s'ha alentit en segon pla)
     let lastAnnouncedKey = `${isoOf(new Date())}T${new Date().getHours()}`;
-    setInterval(() => {
+    (window.__perSecond = window.__perSecond || []).push(() => {
       const now = new Date();
       const key = `${isoOf(now)}T${now.getHours()}`;
       if (key === lastAnnouncedKey) return;
       lastAnnouncedKey = key;
       if (now.getMinutes() === 0) announceHour(now);
-    }, 1000);
+    });
 
     function updateVoiceBtn() {
       const btn = document.getElementById('veu-btn');
@@ -5396,7 +5277,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
     };
     const HELP = {
       ca: { title: 'Com funciona', sections: [
-        ['watch', 'El rellotge', ["Doble toc a l'esfera: gira en 8 segons, com un cilindre, KOSTOV ↔ Tissot PRS 516.", "La corona exterior de totes dues cares gira: arrossega-la amb el dit (només en sentit antihorari, a clics). Doble toc a la corona: torna a zero.", 'Totes dues marquen l\'hora real; el Tissot mostra el dia i la data a la finestreta.']],
+        ['watch', 'El rellotge', ["Doble toc a l'esfera: gira en 8 segons, com un cilindre, VOSTOK ↔ Tissot PRS 516.", "La corona exterior de totes dues cares gira: arrossega-la amb el dit (només en sentit antihorari, a clics). Doble toc a la corona: torna a zero.", 'Totes dues marquen l\'hora real; el Tissot mostra el dia i la data a la finestreta.']],
         ['swipe', 'La roda', ['Dit amunt o avall al quadre: finestra següent o anterior (en cercle). Doble toc: torna al calendari.', 'Calendari · Data · Temperatura · El temps · Avui · Properament · Ubicació · Avisos · Aire · Ràdio · Podcasts · Notícies · Alarmes.', 'Dit de costat: canvia de mes o de subpanell (punts de dalt).', 'Avisos només surt quan n\'hi ha (temps extrem o festiu avui o demà).']],
         ['cal', 'El calendari', ['Festius en vermell: toca\'ls per veure\'n el nom.', '«Avui» o doble toc al mes: torna al mes actual.', 'Les festes, només en català (amb les locals del municipi).']],
         ['moon', 'Temes i mode Zz', ['Botó del tema: A · dia · nit · Zz. A: dia o nit segons el sol, i Zz si es carrega de nit.', 'Zz: fons negre i tot en un o dos tons (el rellotge en un, el lume i les finestres en l\'altre); la pantalla no s\'apaga i la finestreta de la data brilla com el lume.', 'En Zz: llisca el dit de costat sobre el rellotge per canviar de to (cap a l\'esquerra, el següent; cap a la dreta, l\'anterior): verd lume, taronja, vermell, groc, verd, blau i vuit combinacions. Doble toc: el gira. Dit amunt o avall sobre el rellotge: intensitat.']],
@@ -5406,7 +5287,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['app', "Instal·lar l'app", ["Botó INS de la barra.", "iPhone: Safari › Compartir › Afegeix a la pantalla d'inici."]]
       ] },
       fr: { title: 'Mode d\'emploi', sections: [
-        ['watch', 'La montre', ['Double toucher sur le cadran : il se retourne en 8 secondes, comme un cylindre, KOSTOV ↔ Tissot PRS 516.', 'La lunette des deux faces tourne : faites-la glisser du doigt (sens antihoraire, par crans). Double toucher sur la lunette : retour à zéro.', 'Les deux faces indiquent l\'heure réelle ; la Tissot affiche le jour et la date.']],
+        ['watch', 'La montre', ['Double toucher sur le cadran : il se retourne en 8 secondes, comme un cylindre, VOSTOK ↔ Tissot PRS 516.', 'La lunette des deux faces tourne : faites-la glisser du doigt (sens antihoraire, par crans). Double toucher sur la lunette : retour à zéro.', 'Les deux faces indiquent l\'heure réelle ; la Tissot affiche le jour et la date.']],
         ['swipe', 'La roue', ['Doigt vers le haut ou le bas : fenêtre suivante ou précédente (en boucle). Double toucher : retour au calendrier.', 'Calendrier · Date · Température · Météo · Aujourd\'hui · Lieu · Alertes · Air · Radio · Actualités · Réveils.', 'Doigt sur le côté : mois ou sous-panneau (points en haut).', 'Alertes n\'apparaît que s\'il y en a.']],
         ['cal', 'Le calendrier', ['« Auj. » ou double toucher sur le mois : retour au mois actuel.', 'Les jours fériés ne s\'affichent qu\'en catalan.']],
         ['moon', 'Thèmes et mode Zz', ['Bouton du thème : A · jour · nuit · Zz. A : selon le soleil, et Zz en charge la nuit.', 'Zz : fond noir, tout en une ou deux teintes (la montre dans l\'une, la lumière et les fenêtres dans l\'autre) ; l\'écran reste allumé.', 'En Zz : glissez le doigt sur le côté de la montre pour changer de teinte (vers la gauche, la suivante ; vers la droite, la précédente) : six couleurs et huit combinaisons. Double toucher : la retourne. Glisser vers le haut ou le bas : intensité.']],
@@ -5416,7 +5297,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['app', 'Installer l\'app', ['Bouton INS de la barre.', 'iPhone : Safari › Partager › Sur l\'écran d\'accueil.']]
       ] },
       de: { title: 'So funktioniert es', sections: [
-        ['watch', 'Die Uhr', ['Doppeltippen auf das Zifferblatt dreht die Uhr in 8 Sekunden wie einen Zylinder: KOSTOV ↔ Tissot PRS 516.', 'Die Lünette beider Seiten dreht sich: mit dem Finger ziehen (gegen den Uhrzeigersinn, rastend). Doppeltippen auf die Lünette: zurück auf null.', 'Beide zeigen die echte Zeit; die Tissot zeigt Wochentag und Datum.']],
+        ['watch', 'Die Uhr', ['Doppeltippen auf das Zifferblatt dreht die Uhr in 8 Sekunden wie einen Zylinder: VOSTOK ↔ Tissot PRS 516.', 'Die Lünette beider Seiten dreht sich: mit dem Finger ziehen (gegen den Uhrzeigersinn, rastend). Doppeltippen auf die Lünette: zurück auf null.', 'Beide zeigen die echte Zeit; die Tissot zeigt Wochentag und Datum.']],
         ['swipe', 'Das Rad', ['Finger nach oben oder unten: nächstes oder voriges Fenster (im Kreis). Doppeltippen: zurück zum Kalender.', 'Kalender · Datum · Temperatur · Wetter · Heute · Standort · Warnungen · Luft · Radio · Nachrichten · Wecker.', 'Finger zur Seite: Monat oder Unterseite (Punkte oben).', 'Warnungen erscheinen nur, wenn es welche gibt.']],
         ['cal', 'Der Kalender', ['„Heute“ oder Doppeltippen auf den Monat: zurück zum aktuellen Monat.', 'Feiertage werden nur auf Katalanisch angezeigt.']],
         ['moon', 'Modi und Zz-Modus', ['Modus-Taste: A · Tag · Nacht · Zz. A: nach der Sonne, Zz beim Laden in der Nacht.', 'Zz: schwarzer Grund, alles in einem oder zwei Farbtönen (die Uhr im einen, Leuchtmasse und Fenster im anderen); der Bildschirm bleibt an.', 'In Zz: seitlich über die Uhr wischen wechselt den Farbton (nach links der nächste, nach rechts der vorige): sechs Farben und acht Kombinationen. Doppeltippen dreht sie. Nach oben oder unten wischen: Helligkeit.']],
@@ -5426,7 +5307,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['app', 'App installieren', ['INS-Taste in der Leiste.', 'iPhone: Safari › Teilen › Zum Home-Bildschirm.']]
       ] },
       it: { title: 'Come funziona', sections: [
-        ['watch', "L'orologio", ['Doppio tocco sul quadrante: si gira in 8 secondi, come un cilindro, KOSTOV ↔ Tissot PRS 516.', 'La ghiera di entrambe le facce ruota: trascinala con il dito (in senso antiorario, a scatti). Doppio tocco sulla ghiera: torna a zero.', "Entrambe segnano l'ora reale; la Tissot mostra giorno e data."]],
+        ['watch', "L'orologio", ['Doppio tocco sul quadrante: si gira in 8 secondi, come un cilindro, VOSTOK ↔ Tissot PRS 516.', 'La ghiera di entrambe le facce ruota: trascinala con il dito (in senso antiorario, a scatti). Doppio tocco sulla ghiera: torna a zero.', "Entrambe segnano l'ora reale; la Tissot mostra giorno e data."]],
         ['swipe', 'La ruota', ['Dito su o giù: finestra successiva o precedente (in cerchio). Doppio tocco: torna al calendario.', 'Calendario · Data · Temperatura · Meteo · Oggi · Posizione · Allerte · Aria · Radio · Notizie · Sveglie.', 'Dito di lato: mese o sottopannello (punti in alto).', 'Allerte compare solo se ce ne sono.']],
         ['cal', 'Il calendario', ['«Oggi» o doppio tocco sul mese: torna al mese corrente.', 'Le feste si vedono solo in catalano.']],
         ['moon', 'Temi e modalità Zz', ['Tasto del tema: A · giorno · notte · Zz. A: secondo il sole, e Zz in carica di notte.', "Zz: fondo nero e tutto in uno o due toni (l'orologio in uno, la luminescenza e le finestre nell'altro); lo schermo resta acceso.", "In Zz: scorri il dito di lato sull'orologio per cambiare tono (a sinistra il successivo, a destra il precedente): sei colori e otto combinazioni. Doppio tocco: lo gira. Su o giù sull'orologio: intensità."]],
@@ -5436,7 +5317,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
         ['app', "Installare l'app", ['Tasto INS nella barra.', 'iPhone: Safari › Condividi › Aggiungi alla schermata Home.']]
       ] },
       en: { title: 'How it works', sections: [
-        ['watch', 'The watch', ['Double-tap the dial: it turns over in 8 seconds, like a cylinder, KOSTOV ↔ Tissot PRS 516.', 'The outer bezel of both faces turns: drag it with your finger (anticlockwise, in clicks). Double-tap the bezel: back to zero.', 'Both show the real time; the Tissot shows the day and date.']],
+        ['watch', 'The watch', ['Double-tap the dial: it turns over in 8 seconds, like a cylinder, VOSTOK ↔ Tissot PRS 516.', 'The outer bezel of both faces turns: drag it with your finger (anticlockwise, in clicks). Double-tap the bezel: back to zero.', 'Both show the real time; the Tissot shows the day and date.']],
         ['swipe', 'The wheel', ['Finger up or down: next or previous panel (in a loop). Double-tap: back to the calendar.', 'Calendar · Date · Temperature · Weather · Today · Location · Alerts · Air · Radio · News · Alarms.', 'Finger sideways: month or sub-panel (dots at the top).', 'Alerts only appears when there are any.']],
         ['cal', 'The calendar', ['“Today” or double-tap the month: back to the current month.', 'Holidays are shown in Catalan only.']],
         ['moon', 'Themes and Zz mode', ['Theme button: A · day · night · Zz. A follows the sun, and Zz while charging at night.', 'Zz: black background, everything in one or two tones (the watch in one, the lume and panels in the other); the screen stays on.', 'In Zz: swipe sideways across the watch to change tone (left for the next, right for the previous): six colours and eight combinations. Double-tap flips it. Swipe up or down on the watch: brightness.']],
@@ -5707,7 +5588,7 @@ const hSecB = document.getElementById('hSecB'), hMinB = document.getElementById(
       });
       return fired;
     }
-    setInterval(checkAlarms, 1000);
+    (window.__perSecond = window.__perSecond || []).push(() => checkAlarms());
     // La propera alarma es torna a calcular cada minut (passa la mitjanit, etc.)
     setInterval(renderNextAlarm, 60 * 1000);
     renderAlarms();
